@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velox Browser — Navegador Leve sobre Chromium com Economia Inteligente de RAM</title>
+  <meta name="description" content="Baixe o Velox Browser v1.7.9 para Windows 10/11 (64 bits), Android e iOS. Motor Chromium completo, suspensão inteligente de abas em 2 níveis (-81,6% de RAM), perfis com login Google, importador Chrome/Edge e segurança validada em pentest." />
+  <link rel="icon" type="image/svg+xml" href="assets/velox-logo.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="assets/velox-logo.svg" alt="Velox Browser" class="brand-logo" />
+        <span class="brand-name">Velox <span class="brand-accent">Browser</span></span>
+        <span class="version-pill">v1.7.9</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#downloads">Downloads</a>
+        <a href="#benchmarks">Benchmarks Reais</a>
+        <a href="#features">Recursos</a>
+        <a href="#security">Segurança</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" title="Alternar tema Claro / Escuro" aria-label="Alternar tema">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+        <a href="#downloads" class="btn btn-primary btn-sm">Baixar Grátis</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <main id="top">
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="dot-live"></span>
+            Versão 1.7.9 • Windows 10/11 64-bit, Android e iOS
+          </div>
+          <h1>A compatibilidade do <span class="text-gradient">Chromium</span> com até <span class="text-gradient">81,6% menos RAM</span>.</h1>
+          <p class="hero-subtitle">
+            Mantenha dezenas de abas abertas sem travar seu computador ou celular. O Velox suspende abas inativas em 2 estágios reais — sem comprometer sandbox, streaming, bancos ou sites modernos.
+          </p>
+
+          <div class="hero-cta-group">
+            <a id="primaryDownloadBtn" href="https://github.com/mvtezini-source/VELOX-BROWSER-RELEASES/releases/download/v1.7.9/VeloxBrowser-Setup-1.7.9-x64.exe" download class="btn btn-primary btn-lg">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span id="primaryDownloadLabel">Baixar para Windows 10/11 (64-bit)</span>
+            </a>
+            <a href="#downloads" class="btn btn-secondary btn-lg">Todas as plataformas</a>
+          </div>
+
+          <p id="detectedOsHint" class="os-hint">
+            Instalador Windows x64 • 49,1 MB • Self-contained (não exige .NET ou SDK) • Assinado digitalmente
+          </p>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>−81,6%</strong>
+              <span>RAM após suspensão (20 abas)</span>
+            </div>
+            <div class="stat">
+              <strong>−40,2%</strong>
+              <span>vs. Google Chrome (20 abas)</span>
+            </div>
+            <div class="stat">
+              <strong>61 / 61</strong>
+              <span>Testes e Pentest aprovados</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE BROWSER MOCKUP PREVIEW -->
+        <div class="hero-visual">
+          <div class="browser-window">
+            <div class="bw-tabstrip">
+              <div class="bw-tabs">
+                <div class="bw-tab active">
+                  <span class="bw-tab-dot"></span>
+                  <span>GitHub — Velox</span>
+                </div>
+                <div class="bw-tab suspended" title="Aba descartada: 0 MB no renderer">
+                  <span>⚡</span>
+                  <span>Wikipedia</span>
+                </div>
+                <div class="bw-tab suspended" title="Aba congelada: JS pausado">
+                  <span>💤</span>
+                  <span>MDN Web Docs</span>
+                </div>
+              </div>
+              <div class="bw-win-controls">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="bw-toolbar">
+              <div class="bw-nav-icons">
+                <span>←</span><span>→</span><span>↻</span>
+              </div>
+              <div class="bw-omnibox">
+                <span class="lock">🔒</span>
+                <span>https://veloxbrowser.app</span>
+              </div>
+              <div class="bw-ram-pill">
+                <span class="bolt">⚡</span>
+                <span>377,9 MB · 19 susp.</span>
+              </div>
+              <div class="bw-avatar" title="Perfil Padrão">PP</div>
+            </div>
+            <div class="bw-body">
+              <div class="bw-telemetry-title">Monitor Real de Memória — 20 Abas Abertas</div>
+              <div class="bw-bars">
+                <div class="bw-bar-row">
+                  <span>20 abas ativas (pico)</span>
+                  <div class="bw-track"><div class="bw-fill fill-muted" style="width: 100%"></div></div>
+                  <strong>2.057 MB</strong>
+                </div>
+                <div class="bw-bar-row">
+                  <span>Estágio 1 — Congelamento</span>
+                  <div class="bw-track"><div class="bw-fill fill-blue" style="width: 60.6%"></div></div>
+                  <strong>1.248 MB</strong>
+                </div>
+                <div class="bw-bar-row">
+                  <span>Google Chrome (20 abas)</span>
+                  <div class="bw-track"><div class="bw-fill fill-warn" style="width: 30.7%"></div></div>
+                  <strong>632 MB</strong>
+                </div>
+                <div class="bw-bar-row highlight-row">
+                  <span>Velox Estágio 2 — Descarte</span>
+                  <div class="bw-track"><div class="bw-fill fill-green" style="width: 18.4%"></div></div>
+                  <strong class="green-text">378 MB</strong>
+                </div>
+              </div>
+              <div class="bw-footer-tags">
+                <span>Sandbox 100% Ativo</span>
+                <span>ECDSA P-256</span>
+                <span>AES-256-GCM + DPAPI</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD CENTER -->
+    <section id="downloads" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Central de Downloads — v1.7.9</h2>
+          <p>Escolha a versão ideal para o seu dispositivo. Todos os pacotes possuem verificação criptográfica SHA-256 e assinatura de integridade.</p>
+        </div>
+
+        <div class="download-grid">
+          <!-- Windows Installer -->
+          <article class="card download-card featured" data-os="windows">
+            <div class="card-badge">Recomendado • Windows</div>
+            <div class="card-icon">🪟</div>
+            <h3>Windows 10 / 11 (Instalador)</h3>
+            <p class="card-desc">Instalador oficial 64 bits com atalho na Área de Trabalho, desinstalador, atualizações 100% automatizadas e assinatura Authenticode.</p>
+            <ul class="card-meta">
+              <li><strong>Arquivo:</strong> VeloxBrowser-Setup-1.7.9-x64.exe</li>
+              <li><strong>Tamanho:</strong> ~49,0 MB (self-contained)</li>
+              <li><strong>Requisito:</strong> Windows 10 ou 11 (64 bits)</li>
+            </ul>
+            <a href="https://github.com/mvtezini-source/VELOX-BROWSER-RELEASES/releases/download/v1.7.9/VeloxBrowser-Setup-1.7.9-x64.exe" download class="btn btn-primary btn-block">Baixar Instalador Windows</a>
+            <div class="sha-row">
+              <code title="SHA-256">SHA-256: bcf8379ca784...dac15a10</code>
+              <button class="copy-sha-btn" data-sha="bcf8379ca784a586fb833039649261655e9d8ccd51375c510f050253dac15a10">Copiar</button>
+            </div>
+          </article>
+
+          <!-- Windows Portable -->
+          <article class="card download-card" data-os="windows-portable">
+            <div class="card-badge subtle">Sem Instalação</div>
+            <div class="card-icon">📦</div>
+            <h3>Windows Portátil (ZIP)</h3>
+            <p class="card-desc">Extraia e execute direto de qualquer pasta ou pendrive. Armazena perfil, favoritos e configurações em <code>UserData</code> local.</p>
+            <ul class="card-meta">
+              <li><strong>Arquivo:</strong> VeloxBrowser-1.7.9-win-x64-Portable.zip</li>
+              <li><strong>Tamanho:</strong> ~68,6 MB</li>
+              <li><strong>Modo:</strong> <code>portable.mode</code> ativado</li>
+            </ul>
+            <a href="https://github.com/mvtezini-source/VELOX-BROWSER-RELEASES/releases/download/v1.7.9/VeloxBrowser-1.7.9-win-x64-Portable.zip" download class="btn btn-secondary btn-block">Baixar Versão Portátil ZIP</a>
+            <div class="sha-row">
+              <code title="SHA-256">SHA-256: 20f4ef91ef96...e5141ad9</code>
+              <button class="copy-sha-btn" data-sha="20f4ef91ef96d969fc17e7a420aeafa138f501887d67d10aa7969af4e5141ad9">Copiar</button>
+            </div>
+          </article>
+
+          <!-- Android APK -->
+          <article class="card download-card" data-os="android">
+            <div class="card-badge green">APK Assinado v2/v3</div>
+            <div class="card-icon">🤖</div>
+            <h3>Android (APK Universal)</h3>
+            <p class="card-desc">Construído sobre Android System WebView (Chromium nativo) com suspensão de abas em segundo plano, perfis e Cofre no Android Keystore.</p>
+            <ul class="card-meta">
+              <li><strong>Arquivo:</strong> VeloxBrowser-1.7.9-android.apk</li>
+              <li><strong>Tamanho:</strong> 17,87 MB (arm64 + arm32)</li>
+              <li><strong>Requisito:</strong> Android 7.0+ (API 24+)</li>
+            </ul>
+            <a href="https://github.com/mvtezini-source/VELOX-BROWSER-RELEASES/releases/download/v1.7.9/VeloxBrowser-1.7.9-android.apk" download class="btn btn-primary btn-block">Baixar APK Android</a>
+            <div class="sha-row">
+              <code title="SHA-256">SHA-256: 2f71293912aa...3fecbd8e</code>
+              <button class="copy-sha-btn" data-sha="2f71293912aae23813d6b8c7e6e18e7df7b99f612f632f63f1d74fba3fecbd8e">Copiar</button>
+            </div>
+          </article>
+
+          <!-- iOS / macOS CI -->
+          <article class="card download-card" data-os="ios">
+            <div class="card-badge subtle">Apple WebKit • iOS 14.2+</div>
+            <div class="card-icon">🍎</div>
+            <h3>iOS (iPhone / iPad)</h3>
+            <p class="card-desc">Código nativo .NET 8 MAUI usando <code>WKWebView</code> e Apple Keychain. Compilação `.ipa` pronta via GitHub Actions (<code>macos-14</code> + Xcode).</p>
+            <ul class="card-meta">
+              <li><strong>Projeto:</strong> mobile/Velox.Mobile (net8.0-ios)</li>
+              <li><strong>Pipeline CI:</strong> .github/workflows/build-mobile.yml</li>
+              <li><strong>Assinatura:</strong> Apple Developer / TestFlight</li>
+            </ul>
+            <button id="openIosGuideBtn" class="btn btn-secondary btn-block">Ver Instruções de Build iOS</button>
+            <div class="sha-row">
+              <code>Manifesto ECDSA P-256 disponível</code>
+              <a href="https://github.com/mvtezini-source/VELOX-BROWSER-RELEASES/releases/download/v1.7.9/manifest.json" download class="manifest-link">manifest.json</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="verify-strip">
+          <span>Quer validar a integridade do seu download antes de executar?</span>
+          <button id="openVerifyModalBtn" class="btn-link">Ver comando de verificação SHA-256 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL BENCHMARKS SECTION -->
+    <section id="benchmarks" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Benchmarks Reais — Sem Dados Simulados</h2>
+          <p>Medições reais na mesma estação Windows 11 64-bit (32 GB RAM, 8 CPUs), mesmas páginas HTTPS e perfis limpos, comparando <strong>Velox Browser</strong> vs. <strong>Google Chrome Stable v160</strong>.</p>
+        </div>
+
+        <div class="bench-layout">
+          <div class="card bench-chart-card">
+            <div class="bench-tabs">
+              <button class="bench-tab active" data-chart="suspension">Suspensão 2 Níveis (20 Abas)</button>
+              <button class="bench-tab" data-chart="startup">Inicialização (1 Aba)</button>
+            </div>
+
+            <div id="chartSuspension" class="chart-panel active">
+              <h3>Consumo Real de Private RAM com 20 Abas Abertas</h3>
+              <p class="chart-sub">Agendador automático do Velox em modo Máxima Economia (19 abas inativas suspensas; aba ativa preservada).</p>
+              <div class="metric-bars">
+                <div class="mbar">
+                  <div class="mbar-head"><span>Velox — 20 Abas Ativas (T+15s)</span><strong>2.057,3 MB · 28 procs</strong></div>
+                  <div class="mbar-track"><div class="mbar-fill muted" style="width: 100%"></div></div>
+                </div>
+                <div class="mbar">
+                  <div class="mbar-head"><span>Velox — Estágio 1: Congelamento (T+48s)</span><strong>1.248,0 MB (−39,3%)</strong></div>
+                  <div class="mbar-track"><div class="mbar-fill accent" style="width: 60.6%"></div></div>
+                </div>
+                <div class="mbar">
+                  <div class="mbar-head"><span>Google Chrome v160 — 20 Abas</span><strong>631,7 MB · 30 procs</strong></div>
+                  <div class="mbar-track"><div class="mbar-fill warn" style="width: 30.7%"></div></div>
+                </div>
+                <div class="mbar">
+                  <div class="mbar-head"><span>Velox — Estágio 2: Descarte Profundo (T+90s)</span><strong class="green-text">377,9 MB (−81,6% | −40,2% vs Chrome)</strong></div>
+                  <div class="mbar-track"><div class="mbar-fill success" style="width: 18.4%"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="chartStartup" class="chart-panel">
+              <h3>Consumo Real Após Inicialização Limpa (1 Aba)</h3>
+              <p class="chart-sub">Menor footprint inicial e menos processos ativos com 0% de CPU em repouso.</p>
+              <div class="metric-bars">
+                <div class="mbar">
+                  <div class="mbar-head"><span>Google Chrome v160 (1 Aba)</span><strong>309,6 MB · 10 processos</strong></div>
+                  <div class="mbar-track"><div class="mbar-fill warn" style="width: 100%"></div></div>
+                </div>
+                <div class="mbar">
+                  <div class="mbar-head"><span>Velox Browser (1 Aba)</span><strong class="green-text">246,3 MB (−20,4%) · 7 processos</strong></div>
+                  <div class="mbar-track"><div class="mbar-fill success" style="width: 79.5%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Memory Mode Explorer -->
+          <div class="card mode-card">
+            <h3>Três Modos Inteligentes de Economia</h3>
+            <p class="card-desc">Você controla exatamente quando suas abas inativas são congeladas ou descartadas — e pode criar uma lista de sites que nunca suspendem.</p>
+
+            <div class="mode-selector">
+              <button class="mode-btn active" data-mode="balanced">Equilibrado</button>
+              <button class="mode-btn" data-mode="eco">Econômico</button>
+              <button class="mode-btn" data-mode="max">Máxima Economia</button>
+            </div>
+
+            <div id="modeDetails" class="mode-details">
+              <div class="mode-kpi">
+                <span>Estágio 1 (Freeze):</span>
+                <strong id="modeFreeze">5 minutos</strong>
+              </div>
+              <div class="mode-kpi">
+                <span>Estágio 2 (Discard):</span>
+                <strong id="modeDiscard">20 minutos</strong>
+              </div>
+              <p id="modeDesc">Equilíbrio ideal entre retomada instantânea e redução progressiva de RAM em longas sessões.</p>
+            </div>
+
+            <div class="protection-list">
+              <div class="prot-title">Nunca suspende automaticamente:</div>
+              <ul>
+                <li>✓ Abas reproduzindo áudio ou vídeo</li>
+                <li>✓ Reuniões (câmera / microfone / WebRTC)</li>
+                <li>✓ Formulários com texto digitado</li>
+                <li>✓ Downloads ativos e sites na Whitelist</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES GRID -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Completo Como o Chrome. Otimizado Como Você Precisa.</h2>
+          <p>Todos os recursos essenciais de produtividade, personalização e controle em uma interface nativa rápida e moderna.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="card feature-card">
+            <div class="feat-icon">👤</div>
+            <h3>Perfis com Conta Google + Importador</h3>
+            <p>Conecte Contas Google isoladas por perfil (foto e e-mail no avatar), importe favoritos, histórico e senhas do Chrome/Edge/CSV em 1 clique e sincronize backup no Google Drive.</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feat-icon">🧩</div>
+            <h3>Chrome Web Store em 1 Clique</h3>
+            <p>Instale extensões Chromium Manifest V3 diretamente da Chrome Web Store com 1 clique, por pasta descompactada ou pacote <code>.crx/.zip</code>.</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feat-icon">🔄</div>
+            <h3>Atualizações 100% Automatizadas</h3>
+            <p>Baixa e valida novas versões em segundo plano sem atrapalhar. Reinicie quando quiser ou apenas feche normalmente — na próxima abertura já vem atualizado.</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feat-icon">📊</div>
+            <h3>Gerenciador de Tarefas Real</h3>
+            <p>Pressione <code>Shift+Esc</code> para ver RAM (Win32 PSAPI), CPU%, extensões ativas, detector de vazamentos de memória e encerrar processos com segurança.</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feat-icon">🔑</div>
+            <h3>Cofre + Autofill Integrado</h3>
+            <p>Prompt interativo para salvar logins e preenchimento automático integrado ao cofre cifrado com AES-256-GCM + Windows DPAPI (ou Keystore/Keychain no celular).</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feat-icon">🎨</div>
+            <h3>Design Nativo Obsidian &amp; Porcelain</h3>
+            <p>Interface WPF/DirectX nativa (sem overhead de Electron) com temas Escuro Obsidian e Claro Porcelain, scrollbars finas, ícones vetoriais e Nova Aba com telemetria ao vivo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECURITY & PENTEST SECTION -->
+    <section id="security" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Segurança Validada em Pentest e Hardening</h2>
+          <p>Nenhuma economia de RAM no Velox sacrifica sua segurança. Todos os módulos passaram por auditoria de segurança defensiva, fuzzing e força bruta criptográfica.</p>
+        </div>
+
+        <div class="security-grid">
+          <div class="card sec-item">
+            <h4>🛡 Sandbox & Site Isolation 100% Ativos</h4>
+            <p>Isolamento completo de processos do Chromium preservado em todas as abas e perfis.</p>
+          </div>
+          <div class="card sec-item">
+            <h4>🔐 Cofre AES-256-GCM + DPAPI / Keystore</h4>
+            <p>500/500 nonces únicos testados e 100% de detecção de adulteração (bit-flipping) em cada byte.</p>
+          </div>
+          <div class="card sec-item">
+            <h4>✍ Manifesto Assinado ECDSA P-256</h4>
+            <p>Atualizações exigem HTTPS, SHA-256 em tempo constante e assinatura criptográfica ECDSA P-256.</p>
+          </div>
+          <div class="card sec-item">
+            <h4>🚫 Defesa Anti-Phishing e Downloads</h4>
+            <p>HTTPS-First, feed OpenPhish, Google Safe Browsing API v4, bloqueio de RTLO Unicode, NTFS ADS e extensões duplas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="section">
+      <div class="container faq-container">
+        <div class="section-head">
+          <h2>Perguntas Frequentes</h2>
+        </div>
+
+        <details class="faq-item" open>
+          <summary>Preciso instalar .NET ou ferramentas de programação para usar no Windows?</summary>
+          <p>Não. Tanto o instalador quanto a versão portátil ZIP são distribuídos em modo <em>self-contained</em> (64 bits), funcionando imediatamente no Windows 10 e Windows 11 sem exigir instalação manual de SDKs.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Como funcionam as atualizações automáticas quando o navegador está aberto?</summary>
+          <p>O Velox verifica e baixa novas versões silenciosamente em segundo plano, valida a assinatura ECDSA P-256 e o SHA-256 e faz backup automático do perfil. Se você estiver usando o navegador, apenas um botão discreto "Atualizar" aparece na barra superior. Se você preferir continuar trabalhando e fechar depois, a atualização é aplicada automaticamente no fechamento.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Sites de banco, streaming (Netflix/YouTube) e reuniões funcionam normalmente?</summary>
+          <p>Sim. No Windows, o Velox utiliza o motor Chromium completo (WebView2 Evergreen) com suporte nativo a HTML5, WebAssembly, WebGL, WebRTC e DRM Widevine/PlayReady. Além disso, abas com áudio, vídeo ou microfone/câmera ativos nunca são suspensas automaticamente.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Como instalar a versão Android (.apk) e como gerar a versão iOS (.ipa)?</summary>
+          <p>No Android, basta baixar o arquivo <code>VeloxBrowser-1.7.9-android.apk</code> assinado (v2/v3) e instalar no aparelho (Android 7.0+). No iOS, a Apple exige compilação em macOS com Xcode — o projeto já inclui o código completo iOS (<code>WKWebView</code>) na mesma versão <code>v1.7.9</code> e um workflow pronto de GitHub Actions (<code>macos-14</code>) para gerar o build iOS automaticamente.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>O Velox Browser coleta meus dados pessoais ou histórico?</summary>
+          <p>Não. Todo o histórico, favoritos, permissões e senhas (cifradas com AES-256-GCM + DPAPI / Keystore) permanecem armazenados localmente no seu dispositivo. Não há telemetria pessoal nem rastreamento.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/velox-logo.svg" alt="Velox Browser" class="brand-logo sm" />
+        <div>
+          <strong>Velox Browser v1.7.9</strong>
+          <p>Navegação rápida sobre Chromium com gerenciamento inteligente de memória RAM.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#downloads">Downloads</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#security">Segurança</a>
+        <a href="https://github.com/mvtezini-source/VELOX-BROWSER-RELEASES/releases/download/v1.7.9/manifest.json" download>Manifesto ECDSA</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: SHA-256 VERIFICATION -->
+  <div id="verifyModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="verifyModal"></div>
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Verificar Integridade SHA-256 no Windows</h3>
+        <button class="modal-close" data-close="verifyModal">×</button>
+      </div>
+      <p>Após baixar o instalador, execute no PowerShell para confirmar que o arquivo é 100% autêntico:</p>
+      <pre><code>Get-FileHash .\VeloxBrowser-Setup-1.7.9-x64.exe -Algorithm SHA256</code></pre>
+      <p class="modal-note">Hash oficial esperado (v1.7.9 Setup x64):</p>
+      <code class="full-hash">bcf8379ca784a586fb833039649261655e9d8ccd51375c510f050253dac15a10</code>
+      <div class="modal-actions">
+        <button class="btn btn-primary" data-close="verifyModal">Entendi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: iOS BUILD INSTRUCTIONS -->
+  <div id="iosModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="iosModal"></div>
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Compilação e Instalação no iOS (iPhone / iPad)</h3>
+        <button class="modal-close" data-close="iosModal">×</button>
+      </div>
+      <p>Por política da Apple, arquivos <code>.ipa</code> assinados devem ser compilados em macOS com Xcode. O repositório do Velox já inclui duas formas prontas:</p>
+      <ol class="modal-steps">
+        <li><strong>Automático na Nuvem (GitHub Actions):</strong> execute o workflow <code>.github/workflows/build-mobile.yml</code> (runner <code>macos-14</code>).</li>
+        <li><strong>Local em um Mac com Xcode + .NET 8:</strong>
+          <pre><code>dotnet workload install maui-ios
+dotnet publish mobile/Velox.Mobile/Velox.Mobile.csproj -f net8.0-ios -c Release -p:RuntimeIdentifier=ios-arm64 -p:BuildIpa=true</code></pre>
+        </li>
+      </ol>
+      <div class="modal-actions">
+        <button class="btn btn-primary" data-close="iosModal">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
